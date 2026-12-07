@@ -1,0 +1,26 @@
+{# List of all banks; each name links to the bank's details page #}
+{% extends "base.html" %}
+
+{% block title %}Banks{% endblock %}
+
+{% block content %}
+<h1>Banks</h1>
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Location</th>
+    </tr>
+    {% for bank in banks %}
+    <tr>
+        <td>{{ bank.id }}</td>
+        <td><a href="{{ url_for('bank_pages.bank_details', bank_id=bank.id) }}">{{ bank.name }}</a></td>
+        <td>{{ bank.location }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="3">No banks yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,17 @@
+{# Shared layout: every page extends this and fills in "title" and "content" #}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Banks{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('bank_pages.list_banks') }}">All banks</a>
+        <a href="{{ url_for('bank_pages.new_bank_form') }}">Add bank</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

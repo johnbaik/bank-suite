@@ -1,0 +1,11 @@
+{# Details of one bank #}
+{% extends "base.html" %}
+
+{% block title %}{{ bank.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ bank.name }}</h1>
+<p><strong>Location:</strong> {{ bank.location }}</p>
+<p><strong>Id:</strong> {{ bank.id }}</p>
+<a href="{{ url_for('bank_pages.list_banks') }}">Back to all banks</a>
+{% endblock %}

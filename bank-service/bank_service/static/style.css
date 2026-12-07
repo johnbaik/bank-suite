@@ -1,0 +1,47 @@
+/* Minimal styling for the HTML pages */
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 720px;
+    margin: 40px auto;
+    padding: 0 16px;
+    color: #222;
+}
+
+nav a {
+    margin-right: 12px;
+}
+
+a {
+    color: #1a5fb4;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+input {
+    width: 100%;
+    max-width: 320px;
+    padding: 6px;
+    margin-top: 4px;
+}
+
+button {
+    padding: 8px 16px;
+    background: #1a5fb4;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.errors {
+    color: #c01c28;
+}
