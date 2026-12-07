@@ -1,0 +1,8 @@
+# Not sent to Docker when building the app image (secrets, local venv, things the app does not need)
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+tests/
+client/
+docker/

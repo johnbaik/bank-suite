@@ -1,0 +1,41 @@
+name: bank-service
+
+services:
+  mssql:
+    build:
+      context: ./docker/db
+      args:
+        MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+        DB_NAME: ${DB_NAME}
+        DB_APP_USER: ${DB_APP_USER}
+        DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    ports:
+      - "${DB_PORT}:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1"
+      interval: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    environment:
+      DB_HOST: mssql
+      DB_PORT: 1433
+      DB_NAME: ${DB_NAME}
+      DB_APP_USER: ${DB_APP_USER}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+      LOG_LEVEL: ${LOG_LEVEL}
+    ports:
+      - "5000:5000"
+    depends_on:
+      mssql:
+        condition: service_healthy
+
+volumes:
+  mssql-data:
