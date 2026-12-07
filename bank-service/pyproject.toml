@@ -1,0 +1,11 @@
+# Type checker settings, read automatically by basedpyright / Pylance in the IDE
+[tool.basedpyright]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+# pytest settings: where the tests are, the project root on the import path, test names start with "it_"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+python_functions = ["it_*"]

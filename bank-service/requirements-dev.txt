@@ -1,0 +1,4 @@
+# Development only: everything in requirements.txt, plus tests and the API client script
+-r requirements.txt
+pytest==9.2.0
+requests==2.34.2
