@@ -13,3 +13,4 @@ htmlcov/
 # IDE
 .idea/
 .vscode/
+.openidea/
